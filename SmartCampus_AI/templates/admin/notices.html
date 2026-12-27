@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Notices | SmartCampus AI{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Campus Notices</h2>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-primary">Back</a>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h5 class="mb-3">Publish Notice</h5>
+    <form method="post" class="row g-3">
+      <div class="col-md-4"><label class="form-label">Title</label><input type="text" class="form-control" name="title" required></div>
+      <div class="col-md-4"><label class="form-label">Type</label><select class="form-select" name="notice_type"><option>General</option><option>Exam</option><option>Holiday</option></select></div>
+      <div class="col-md-12"><label class="form-label">Message</label><textarea class="form-control" name="message" rows="4" required></textarea></div>
+      <div class="col-12 d-flex justify-content-end"><button type="submit" class="btn btn-primary">Publish</button></div>
+    </form>
+  </div>
+
+  <div class="table-card">
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>Title</th><th>Type</th><th>Message</th></tr></thead>
+        <tbody>
+          {% for notice in notices %}
+          <tr><td>{{ notice.title }}</td><td>{{ notice.notice_type }}</td><td>{{ notice.message }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

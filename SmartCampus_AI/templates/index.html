@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block title %}SmartCampus AI | Campus Overview{% endblock %}
+
+{% block content %}
+<div class="home-page">
+    <header class="home-masthead">
+        <div class="home-brand">
+            <span class="home-brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+            <div>
+                <h1>SmartCampus <span>AI</span></h1>
+                <p>Intelligent Campus Management &amp; Analytics System</p>
+            </div>
+        </div>
+        <p class="home-motto">Smarter campus<br>Better learning<br>Brighter future</p>
+    </header>
+
+    <main>
+        <section class="home-overview" aria-label="Campus overview">
+            <aside class="home-features">
+                <div class="home-section-kicker">One connected campus</div>
+                <h2>Key features</h2>
+                <a class="home-feature-row home-feature-link" href="{{ url_for('login', feature='records') }}"><span class="feature-icon blue"><i class="bi bi-person-vcard-fill"></i></span><div><h3>Student records</h3><p>Profiles and academic history</p></div></a>
+                <a class="home-feature-row home-feature-link" href="{{ url_for('login', feature='attendance') }}"><span class="feature-icon green"><i class="bi bi-calendar2-check-fill"></i></span><div><h3>Attendance</h3><p>Daily and subject-level tracking</p></div></a>
+                <a class="home-feature-row home-feature-link" href="{{ url_for('login', feature='academics') }}"><span class="feature-icon violet"><i class="bi bi-journal-bookmark-fill"></i></span><div><h3>Academics</h3><p>Exams, marks, and assignments</p></div></a>
+                <a class="home-feature-row home-feature-link" href="{{ url_for('login', feature='updates') }}"><span class="feature-icon orange"><i class="bi bi-megaphone-fill"></i></span><div><h3>Campus updates</h3><p>Notices, events, and schedules</p></div></a>
+                <a class="home-feature-row home-feature-link" href="{{ url_for('login', feature='progress') }}"><span class="feature-icon teal"><i class="bi bi-graph-up-arrow"></i></span><div><h3>Progress analytics</h3><p>Results and attendance trends</p></div></a>
+                <a class="home-feature-row home-feature-link" href="{{ url_for('login', feature='ai') }}"><span class="feature-icon pink"><i class="bi bi-cpu-fill"></i></span><div><h3>AI recommendations</h3><p>Performance forecasts and guidance</p></div></a>
+                <a class="home-feature-row home-feature-link" href="{{ url_for('login', feature='admin') }}"><span class="feature-icon blue"><i class="bi bi-speedometer2"></i></span><div><h3>Admin dashboard</h3><p>Manage students and campus records</p></div></a>
+            </aside>
+
+            <figure class="home-campus-photo">
+                <img src="{{ url_for('static', filename='campus.jpg') }}" alt="University campus building and landscaped grounds" width="1400" height="933" fetchpriority="high">
+                <figcaption><span>Smart learning starts here</span><strong>Campus life, connected.</strong></figcaption>
+            </figure>
+
+            <section class="home-live-panel" aria-label="Live campus data">
+                <div class="home-panel-heading">
+                    <div><span class="home-section-kicker">SQLite campus records</span><h2>Campus overview</h2></div>
+                    <span class="live-indicator"><i></i> Live data</span>
+                </div>
+                <div class="home-metric-grid">
+                    <div class="home-metric metric-green"><span>Students</span><strong>{{ home_stats.total_students }}</strong><small>profiles stored</small></div>
+                    <div class="home-metric metric-blue"><span>Attendance</span><strong>{{ home_stats.average_attendance }}%</strong><small>campus average</small></div>
+                    <div class="home-metric metric-cyan"><span>Exam results</span><strong>{{ home_stats.average_exam_result }}%</strong><small>average score</small></div>
+                    <div class="home-metric metric-violet"><span>Online tasks</span><strong>{{ home_stats.total_tasks }}</strong><small>{{ home_stats.submitted_tasks }} submissions</small></div>
+                </div>
+                <div class="home-progress-block">
+                    <div class="home-progress-label"><span>Average attendance</span><strong>{{ home_stats.average_attendance }}%</strong></div>
+                    <div class="home-progress-track"><span style="width: {{ home_stats.average_attendance }}%"></span></div>
+                </div>
+                <div class="home-preview-note">
+                    <i class="bi bi-shield-lock-fill"></i>
+                    <p>Individual student attendance, exams, and task progress are available in each student's secure dashboard.</p>
+                </div>
+            </section>
+        </section>
+
+        <section class="home-lower-grid" aria-label="Platform information">
+            <section class="home-info-panel architecture-panel">
+                <div class="home-section-kicker">From records to insight</div>
+                <h2>System architecture</h2>
+                <div class="architecture-flow">
+                    <div><i class="bi bi-people-fill"></i><strong>Campus users</strong><small>Students and admins</small></div>
+                    <span class="flow-arrow"><i class="bi bi-arrow-right"></i></span>
+                    <div><i class="bi bi-window-stack"></i><strong>Web portal</strong><small>Flask and Bootstrap</small></div>
+                    <span class="flow-arrow"><i class="bi bi-arrow-right"></i></span>
+                    <div><i class="bi bi-database-fill"></i><strong>SQLite</strong><small>Persistent records</small></div>
+                    <span class="flow-arrow"><i class="bi bi-arrow-right"></i></span>
+                    <div><i class="bi bi-bar-chart-line-fill"></i><strong>Progress</strong><small>Reports and forecasts</small></div>
+                </div>
+            </section>
+
+            <section class="home-info-panel home-tech-panel">
+                <div class="home-section-kicker">Built for campus workflows</div>
+                <h2>Technology</h2>
+                <div class="home-tech-grid">
+                    <span><i class="bi bi-filetype-py"></i> Python</span>
+                    <span><i class="bi bi-flask-fill"></i> Flask</span>
+                    <span><i class="bi bi-database"></i> SQLite</span>
+                    <span><i class="bi bi-cpu"></i> Scikit-learn</span>
+                    <span><i class="bi bi-bootstrap-fill"></i> Bootstrap</span>
+                    <span><i class="bi bi-bar-chart-fill"></i> Chart.js</span>
+                </div>
+            </section>
+
+            <section class="home-info-panel home-benefits-panel">
+                <div class="home-section-kicker">A clearer view of learning</div>
+                <h2>Why SmartCampus AI?</h2>
+                <ul>
+                    <li>Track student progress from saved records</li>
+                    <li>Spot attendance and exam trends early</li>
+                    <li>Keep online tasks and campus updates together</li>
+                    <li>Support decisions with current analytics</li>
+                </ul>
+            </section>
+        </section>
+
+        <section class="home-notices" aria-label="Latest campus notices">
+            <div class="home-notices-heading"><div><span class="home-section-kicker">From campus administration</span><h2>Latest notices</h2></div><i class="bi bi-bell-fill"></i></div>
+            <div class="home-notice-list">
+                {% for notice in notices %}
+                <article><span class="notice-mark"><i class="bi bi-megaphone-fill"></i></span><div><h3>{{ notice.title }}</h3><p>{{ notice.message }}</p></div></article>
+                {% else %}
+                <p class="home-empty-state">No notices have been published.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <footer class="home-footer"><span><i class="bi bi-mortarboard-fill"></i> SmartCampus AI</span><span>Empowering students · Supporting educators · Building a smarter campus</span><span>AI for a brighter future</span></footer>
+</div>
+{% endblock %}

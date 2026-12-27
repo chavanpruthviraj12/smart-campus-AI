@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Notices | SmartCampus AI{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Campus Notices</h2>
+    <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline-primary">Back</a>
+  </div>
+  <div class="card p-4">
+    <ul class="list-group list-group-flush">
+      {% for notice in notices %}
+      <li class="list-group-item"><strong>{{ notice.title }}</strong><br><small>{{ notice.message }}</small></li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

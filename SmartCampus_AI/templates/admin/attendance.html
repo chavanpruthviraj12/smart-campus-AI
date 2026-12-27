@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block title %}Attendance Management | SmartCampus AI{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Attendance Management</h2>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-primary">Back</a>
+  </div>
+
+  <div class="card p-4 mb-4">
+    <h5 class="mb-3">Mark Student Attendance</h5>
+    <form method="post" class="row g-3">
+      <input type="hidden" name="action" value="add">
+      <div class="col-md-3">
+        <label class="form-label">Student</label>
+        <select class="form-select" name="student_id" required>
+          {% for student in students %}
+          <option value="{{ student.id }}">{{ student.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Subject</label>
+        <select class="form-select" name="subject_id" required>
+          {% for subject in subjects %}
+          <option value="{{ subject.id }}">{{ subject.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Date</label>
+        <input type="date" class="form-control" name="date" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Total</label>
+        <input type="number" class="form-control" name="total_lectures" value="1" min="1" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label" for="attendanceStatus">Status</label>
+        <select class="form-select" id="attendanceStatus" name="attendance_status" required>
+          <option value="present" selected>Present</option>
+          <option value="absent">Absent</option>
+        </select>
+      </div>
+      <div class="col-12 d-flex justify-content-end">
+        <button type="submit" class="btn btn-primary">Save Attendance</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="table-card">
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Subject</th>
+            <th>Date</th>
+            <th>Present</th>
+            <th>Attendance %</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in attendance_rows %}
+          <tr>
+            <td>{{ row.student_name }}</td>
+            <td>{{ row.subject_name }}</td>
+            <td>{{ row.date }}</td>
+            <td>{{ row.present }}/{{ row.total_lectures }}</td>
+            <td>{{ row.attendance_percent or 0 }}%</td>
+            <td>
+              <details>
+                <summary class="btn btn-sm btn-outline-primary">Edit</summary>
+                <form method="post" class="mt-2 p-3 border rounded bg-white">
+                  <input type="hidden" name="action" value="edit">
+                  <input type="hidden" name="attendance_id" value="{{ row.id }}">
+                  <label class="form-label" for="date{{ row.id }}">Date</label>
+                  <input class="form-control mb-2" id="date{{ row.id }}" type="date" name="date" value="{{ row.date }}" required>
+                  <label class="form-label" for="total{{ row.id }}">Total lectures</label>
+                  <input class="form-control mb-2" id="total{{ row.id }}" type="number" name="total_lectures" value="{{ row.total_lectures }}" min="1" required>
+                  <label class="form-label" for="present{{ row.id }}">Present lectures</label>
+                  <input class="form-control mb-2" id="present{{ row.id }}" type="number" name="present" value="{{ row.present }}" min="0" max="{{ row.total_lectures }}" required>
+                  <button class="btn btn-primary btn-sm" type="submit">Save changes</button>
+                </form>
+              </details>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="6" class="text-center text-muted py-4">No attendance records found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

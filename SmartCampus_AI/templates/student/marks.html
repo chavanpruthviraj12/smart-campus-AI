@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}My Marks | SmartCampus AI{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>My Marks</h2>
+    <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline-primary">Back</a>
+  </div>
+  <div class="table-card">
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>Subject</th><th>Internal</th><th>Practical</th><th>Assignment</th><th>Exam</th><th>Grade</th></tr></thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            <td>{{ row.subject_name }}</td>
+            <td>{{ row.internal_marks }}</td>
+            <td>{{ row.practical_marks }}</td>
+            <td>{{ row.assignment_marks }}</td>
+            <td>{{ row.exam_marks }}</td>
+            <td><span class="badge bg-primary">{{ row.grade }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

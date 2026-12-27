@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}Student Records | SmartCampus AI{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Student Records</h2>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-primary">Back to Dashboard</a>
+  </div>
+  <div class="card p-4 mb-4">
+    <h5 class="mb-3">Add Student</h5>
+    <form method="post" class="row g-3">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="action" value="add">
+      <div class="col-md-4"><label class="form-label" for="newFullName">Full name</label><input class="form-control" id="newFullName" name="full_name" required></div>
+      <div class="col-md-4"><label class="form-label" for="newUsername">Username</label><input class="form-control" id="newUsername" name="username" required></div>
+      <div class="col-md-4"><label class="form-label" for="newEmail">Email</label><input class="form-control" id="newEmail" name="email" type="email" required></div>
+      <div class="col-md-4"><label class="form-label" for="newRollNumber">Roll number</label><input class="form-control" id="newRollNumber" name="roll_no" required></div>
+      <div class="col-md-4"><label class="form-label" for="newCourse">Course</label><input class="form-control" id="newCourse" name="course" required></div>
+      <div class="col-md-4"><label class="form-label" for="newDepartment">Department</label><select class="form-select" id="newDepartment" name="department_id" required><option value="">Choose department</option>{% for department in departments %}<option value="{{ department.id }}">{{ department.name }}</option>{% endfor %}</select></div>
+      <div class="col-md-4"><label class="form-label" for="newYear">Year</label><input class="form-control" id="newYear" name="year" required></div>
+      <div class="col-md-4"><label class="form-label" for="newDivision">Division</label><input class="form-control" id="newDivision" name="division" required></div>
+      <div class="col-md-4"><label class="form-label" for="newPassword">Initial password</label><input class="form-control" id="newPassword" name="initial_password" type="password" minlength="6" required></div>
+      <div class="col-12 d-flex justify-content-end"><button type="submit" class="btn btn-primary">Create Student</button></div>
+    </form>
+  </div>
+
+  <form method="get" action="{{ url_for('admin_students') }}" class="row g-2 align-items-end mb-3">
+    <div class="col-sm-8 col-md-5">
+      <label class="form-label" for="studentSearch">Search students</label>
+      <input class="form-control" id="studentSearch" name="q" value="{{ search_query }}" placeholder="Name, email, roll number, course">
+    </div>
+    <div class="col-auto"><button class="btn btn-outline-primary" type="submit">Search</button></div>
+    {% if search_query %}<div class="col-auto"><a class="btn btn-link" href="{{ url_for('admin_students') }}">Clear</a></div>{% endif %}
+  </form>
+
+  <div class="table-card">
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Roll number</th>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Department</th>
+            <th>Year</th>
+            <th>Attendance</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for student in students %}
+          <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.roll_number or 'N/A' }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.username or 'N/A' }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.course or 'N/A' }}</td>
+            <td>{{ student.department_name or student.department or 'N/A' }}</td>
+            <td>{{ student.year or 'N/A' }}{% if student.division %} / {{ student.division }}{% endif %}</td>
+            <td>{{ student.attendance or 0 }}%</td>
+            <td class="text-nowrap">
+              <details class="d-inline-block me-1">
+                <summary class="btn btn-sm btn-outline-primary">Edit</summary>
+                <form method="post" class="student-edit-form mt-2 p-3 border rounded bg-white">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                  <input type="hidden" name="action" value="edit">
+                  <input type="hidden" name="student_id" value="{{ student.id }}">
+                  <label class="form-label" for="fullName{{ student.id }}">Full name</label><input class="form-control mb-2" id="fullName{{ student.id }}" name="full_name" value="{{ student.name }}" required>
+                  <label class="form-label" for="username{{ student.id }}">Username</label><input class="form-control mb-2" id="username{{ student.id }}" name="username" value="{{ student.username or '' }}" required>
+                  <label class="form-label" for="email{{ student.id }}">Email</label><input class="form-control mb-2" id="email{{ student.id }}" name="email" type="email" value="{{ student.email }}" required>
+                  <label class="form-label" for="roll{{ student.id }}">Roll number</label><input class="form-control mb-2" id="roll{{ student.id }}" name="roll_no" value="{{ student.roll_number or '' }}" required>
+                  <label class="form-label" for="course{{ student.id }}">Course</label><input class="form-control mb-2" id="course{{ student.id }}" name="course" value="{{ student.course or '' }}" required>
+                  <label class="form-label" for="department{{ student.id }}">Department</label>
+                  <select class="form-select mb-2" id="department{{ student.id }}" name="department_id" required>
+                    {% for department in departments %}<option value="{{ department.id }}" {% if student.department_id == department.id %}selected{% endif %}>{{ department.name }}</option>{% endfor %}
+                  </select>
+                  <label class="form-label" for="year{{ student.id }}">Year</label><input class="form-control mb-2" id="year{{ student.id }}" name="year" value="{{ student.year or '' }}" required>
+                  <label class="form-label" for="division{{ student.id }}">Division</label><input class="form-control mb-2" id="division{{ student.id }}" name="division" value="{{ student.division or '' }}" required>
+                  <button class="btn btn-primary btn-sm" type="submit">Save changes</button>
+                </form>
+              </details>
+              <form method="post" class="d-inline" onsubmit="return confirm('Delete this student and their linked academic records?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="student_id" value="{{ student.id }}">
+                <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="10" class="text-center text-muted py-4">No student records found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
